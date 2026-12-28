@@ -4,495 +4,683 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel Explorer</title>
+  <title>Travel Explorer — Curated hill-station &amp; scenic trips</title>
+  <meta name="description" content="Plan curated trips to Manali, Tawang, and Ooty with transparent pricing, day-by-day itineraries, and instant quotes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="shortcut icon" href="images/airplane-svgrepo-com.svg" type="image/x-icon">
+  <link rel="shortcut icon" href="images/airplane-svgrepo-com.svg" type="image/x-icon" />
 </head>
 
 <body>
-  <!-- Floating Chat Button -->
-  <div id="chat-toggle" onclick="toggleChat()"><span class="fa-brands fa-whatsapp"></span></div>
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand brand" href="#hero">
+          <img src="images/airplane-svgrepo-com.svg" alt="" width="28" height="28" />
+          <span>Travel Explorer</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa-solid fa-bars"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="#planner">Trip estimator</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a href="#contact" class="btn btn-primary btn-sm px-3 py-2">Plan a trip</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-  <!-- Chat Window -->
-  <div id="chat-widget">
-    <div class="chat-header">
-      <span>Support Chat</span>
-      <button onclick="toggleChat()" class="close-btn"><span class="fa-solid fa-xmark"></span></button>
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">Scenic escapes across India, planned end to end</h1>
+          <p class="hero-subtitle">Clear itineraries, vetted mountain stays, and transparent per-person pricing for Manali, Tawang, and Ooty.</p>
+        </div>
+
+        <!-- Practical Quick Trip Finder -->
+        <form id="trip-finder" class="finder-bar" aria-label="Quick trip finder">
+          <div class="finder-field">
+            <label for="finder-dest">Destination</label>
+            <select id="finder-dest" class="form-select">
+              <option value="manali">Manali, Himachal Pradesh</option>
+              <option value="tawang">Tawang, Arunachal Pradesh</option>
+              <option value="ooty">Ooty, Tamil Nadu</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="finder-travelers">Travelers</label>
+            <select id="finder-travelers" class="form-select">
+              <option value="2">2 travelers</option>
+              <option value="3">3 travelers</option>
+              <option value="4" selected>4 travelers (20% off)</option>
+              <option value="6">6 travelers (20% off)</option>
+              <option value="8">8+ travelers (20% off)</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="finder-month">Preferred month</label>
+            <select id="finder-month" class="form-select">
+              <option value="March – April">March – April</option>
+              <option value="May – June">May – June</option>
+              <option value="September – October">September – October</option>
+              <option value="November – December" selected>November – December</option>
+              <option value="January – February">January – February</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary finder-submit">See estimate</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section">
+      <div class="container">
+        <div class="section-head d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+          <div>
+            <h2>Top destinations</h2>
+            <p class="section-lead mb-0">Handpicked hill-station routes with stays, local transfers, and sightseeing sorted before you depart.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter destinations">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="adventure">Adventure</button>
+            <button type="button" class="filter-btn" data-filter="culture">Culture</button>
+            <button type="button" class="filter-btn" data-filter="family">Family</button>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2" id="destination-grid">
+          <div class="col-md-6 col-lg-4 dest-col" data-tags="adventure family">
+            <article class="dest-card h-100">
+              <div class="dest-media">
+                <img src="images/Manali.jpg" alt="Snow-capped peaks and valley in Manali" loading="lazy" />
+                <span class="dest-duration">5 days, 4 nights</span>
+              </div>
+              <div class="dest-body">
+                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                  <h3>Manali</h3>
+                  <span class="dest-price">From ₹14,500</span>
+                </div>
+                <p class="dest-region">Himachal Pradesh</p>
+                <p class="dest-desc">Solang Valley, Rohtang pass views, Old Manali cafés, and riverside stays tucked among deodar pines.</p>
+                <div class="dest-meta">
+                  <span><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i> Best: Oct – Jun</span>
+                  <span><i class="fa-solid fa-star me-1 text-amber" aria-hidden="true"></i> 4.9</span>
+                </div>
+                <div class="dest-actions">
+                  <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-itinerary="manali">View itinerary</button>
+                  <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-inquire="Manali (5D/4N)">Inquire</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 dest-col" data-tags="culture adventure">
+            <article class="dest-card h-100">
+              <div class="dest-media">
+                <img src="images/Twanag.jpg" alt="Tawang monastery surrounded by eastern Himalayan mountains" loading="lazy" />
+                <span class="dest-duration">6 days, 5 nights</span>
+              </div>
+              <div class="dest-body">
+                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                  <h3>Tawang</h3>
+                  <span class="dest-price">From ₹21,900</span>
+                </div>
+                <p class="dest-region">Arunachal Pradesh</p>
+                <p class="dest-desc">Historic monasteries, Sela Pass, high-altitude lakes, and ILP permit handling taken care of for you.</p>
+                <div class="dest-meta">
+                  <span><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i> Best: Mar – Oct</span>
+                  <span><i class="fa-solid fa-star me-1 text-amber" aria-hidden="true"></i> 4.8</span>
+                </div>
+                <div class="dest-actions">
+                  <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-itinerary="tawang">View itinerary</button>
+                  <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-inquire="Tawang (6D/5N)">Inquire</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4 dest-col" data-tags="family">
+            <article class="dest-card h-100">
+              <div class="dest-media">
+                <img src="images/Ooty.jpg" alt="Misty green tea estates in Ooty" loading="lazy" />
+                <span class="dest-duration">4 days, 3 nights</span>
+              </div>
+              <div class="dest-body">
+                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                  <h3>Ooty</h3>
+                  <span class="dest-price">From ₹11,800</span>
+                </div>
+                <p class="dest-region">Tamil Nadu</p>
+                <p class="dest-desc">Nilgiri toy train rides, misty tea estates, botanical gardens, and relaxed cottage stays for all ages.</p>
+                <div class="dest-meta">
+                  <span><i class="fa-regular fa-calendar me-1" aria-hidden="true"></i> Best: Sep – May</span>
+                  <span><i class="fa-solid fa-star me-1 text-amber" aria-hidden="true"></i> 4.9</span>
+                </div>
+                <div class="dest-actions">
+                  <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-itinerary="ooty">View itinerary</button>
+                  <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-inquire="Ooty (4D/3N)">Inquire</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Interactive Trip Cost Estimator -->
+    <section id="planner" class="section section-muted">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-7">
+            <h2>Estimate your trip budget</h2>
+            <p class="section-lead">Adjust travelers, comfort level, and duration to see a ballpark total. Groups of 4 or more automatically receive our 20% family discount.</p>
+
+            <div class="estimator-controls mt-4">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="est-dest" class="form-label">Destination</label>
+                  <select id="est-dest" class="form-select">
+                    <option value="manali">Manali (₹14,500 base / person)</option>
+                    <option value="tawang">Tawang (₹21,900 base / person)</option>
+                    <option value="ooty">Ooty (₹11,800 base / person)</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label for="est-tier" class="form-label">Stay &amp; comfort tier</label>
+                  <select id="est-tier" class="form-select">
+                    <option value="1">Standard (3-star vetted stays)</option>
+                    <option value="1.35">Comfort (boutique resorts + private cab)</option>
+                    <option value="1.75">Luxury (heritage properties + guide)</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label for="est-travelers" class="form-label d-flex justify-content-between">
+                    <span>Travelers</span>
+                    <strong id="est-travelers-val">4</strong>
+                  </label>
+                  <input type="range" class="form-range" id="est-travelers" min="1" max="12" value="4" />
+                  <div class="range-scale"><span>1</span><span>6</span><span>12</span></div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="est-nights" class="form-label d-flex justify-content-between">
+                    <span>Extra nights</span>
+                    <strong id="est-nights-val">0 nights</strong>
+                  </label>
+                  <input type="range" class="form-range" id="est-nights" min="0" max="5" value="0" />
+                  <div class="range-scale"><span>0</span><span>2</span><span>5</span></div>
+                </div>
+              </div>
+              <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="est-insurance" checked />
+                <label class="form-check-label" for="est-insurance">Include travel insurance (+₹750 per person)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="estimate-summary">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="summary-heading">Estimated summary</span>
+                <span id="est-discount-badge" class="discount-pill">20% family discount</span>
+              </div>
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Trip</span>
+                  <strong id="sum-trip">Manali · 5D/4N</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Per person (before discount)</span>
+                  <span id="sum-per-person">₹15,250</span>
+                </div>
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="sum-subtotal">₹61,000</span>
+                </div>
+                <div class="summary-row text-teal" id="sum-discount-row">
+                  <span>Family discount (20%)</span>
+                  <span id="sum-discount">−₹12,200</span>
+                </div>
+              </div>
+              <div class="summary-total">
+                <span>Estimated total</span>
+                <strong id="sum-total">₹48,800</strong>
+              </div>
+              <p class="summary-note">Final quote may vary slightly by travel dates and seasonal availability.</p>
+              <button type="button" id="est-inquire-btn" class="btn btn-primary w-100 py-2">Request this quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Travel With Us -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <h2>What is included in every trip</h2>
+          <p class="section-lead">Straightforward planning with no hidden transfer charges or last-minute surprises.</p>
+        </div>
+        <div class="row g-4 mt-2">
+          <div class="col-sm-6 col-lg-3">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></div>
+              <h3>Vetted stays</h3>
+              <p>Clean, well-located hotels and cottages personally checked for comfort and reliable heating or views.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></div>
+              <h3>Clear pricing</h3>
+              <p>Upfront quotes covering stays, breakfast, sightseeing cabs, and permits where required.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></div>
+              <h3>Flexible pacing</h3>
+              <p>Balanced itineraries that leave breathing room for cafés, photo stops, and spontaneous detours.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+              <h3>On-trip support</h3>
+              <p>A dedicated coordinator on call if weather, roadblocks, or flight schedules shift during your trip.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Family Offer Banner -->
+    <section class="offer-banner">
+      <div class="offer-overlay"></div>
+      <div class="container position-relative">
+        <div class="offer-content">
+          <h2>Save 20% on bookings of 4 or more travelers</h2>
+          <p>Ideal for family holidays and small friend groups traveling together this season.</p>
+          <a href="#planner" class="btn btn-light px-4 py-2">Calculate your discount</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <h2>Built for travelers who prefer less planning stress</h2>
+            <p class="section-lead mt-3">Travel Explorer coordinates hill-station getaways, family vacations, and corporate offsites across India. We handle permits, verified stays, drivers, and contingency routing so your trip runs smoothly even in mountain weather.</p>
+            <div class="stats-row mt-4">
+              <div class="stat">
+                <strong>10K+</strong>
+                <span>Happy travelers</span>
+              </div>
+              <div class="stat">
+                <strong>5K+</strong>
+                <span>Completed trips</span>
+              </div>
+              <div class="stat">
+                <strong>1K+</strong>
+                <span>Corporate groups</span>
+              </div>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="#contact" class="btn btn-primary px-4 py-2">Talk to a planner</a>
+              <a href="#popup-video" class="btn btn-outline-primary px-4 py-2"><i class="fa-solid fa-play me-2" aria-hidden="true"></i>Watch overview</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-photo">
+              <img src="images/office.jpg" alt="Travel Explorer planning team office" class="img-fluid" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Recent traveler stories</h2>
+          <p class="section-lead">Real feedback from families, friends, and solo travelers back from the hills.</p>
+        </div>
+        <div class="row g-4 mt-2">
+          <div class="col-md-6">
+            <article class="review-card h-100">
+              <p class="review-quote">"Our Manali trip was planned down to the café stops. Great riverside hotel, punctual driver, and zero stress from pickup to drop-off."</p>
+              <div class="review-author">
+                <img src="images/testi/1.jpeg" alt="Alok Pandey" loading="lazy" />
+                <div>
+                  <h3>Alok Pandey</h3>
+                  <span>Manali · 5D/4N</span>
+                </div>
+                <div class="review-rating ms-auto" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star"></i> 5.0
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="review-card h-100">
+              <p class="review-quote">"Loved the Ooty family package. The tea estate stay and relaxed sightseeing schedule worked well for both my parents and kids."</p>
+              <div class="review-author">
+                <img src="images/testi/2.jpeg" alt="Neha Sharma" loading="lazy" />
+                <div>
+                  <h3>Neha Sharma</h3>
+                  <span>Ooty · 4D/3N</span>
+                </div>
+                <div class="review-rating ms-auto" aria-label="4.5 out of 5 stars">
+                  <i class="fa-solid fa-star"></i> 4.8
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="review-card h-100">
+              <p class="review-quote">"Tawang was breathtaking and the team handled every permit, acclimatization stop, and stay seamlessly. Would book again without hesitation."</p>
+              <div class="review-author">
+                <img src="images/testi/3.jpeg" alt="Dharamveer Kumar" loading="lazy" />
+                <div>
+                  <h3>Dharamveer Kumar</h3>
+                  <span>Tawang · 6D/5N</span>
+                </div>
+                <div class="review-rating ms-auto" aria-label="4.8 out of 5 stars">
+                  <i class="fa-solid fa-star"></i> 4.8
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="review-card h-100">
+              <p class="review-quote">"Fast responses on our itinerary tweaks and completely transparent pricing. Already planning our winter trip through them."</p>
+              <div class="review-author">
+                <img src="images/testi/4.jpeg" alt="Riya Verma" loading="lazy" />
+                <div>
+                  <h3>Riya Verma</h3>
+                  <span>Manali · Group trip</span>
+                </div>
+                <div class="review-rating ms-auto" aria-label="5 out of 5 stars">
+                  <i class="fa-solid fa-star"></i> 5.0
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5">
+            <h2>Frequently asked questions</h2>
+            <p class="section-lead mt-2">Quick answers about bookings, permits, cancellations, and group pricing.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="accordion faq-accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeadingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne"
+                    aria-expanded="true" aria-controls="faqOne">
+                    What is included in a standard package?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Standard packages include verified hotel stays, daily breakfast, private sightseeing transfers, driver allowances, and required local permits (such as Arunachal Pradesh ILP for Tawang).
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeadingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo"
+                    aria-expanded="false" aria-controls="faqTwo">
+                    How do I book or customize an itinerary?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Use the trip estimator above or click "Inquire" on any destination to pre-fill the contact form below. A planner will reply with a tailored day-by-day quote within 24 hours.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeadingThree">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree"
+                    aria-expanded="false" aria-controls="faqThree">
+                    Do you provide travel insurance and weather support?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Yes. Optional travel insurance can be added in the estimator (+₹750 per person), and our coordinators actively help reroute stays or transport if hill weather disrupts road travel.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="faqHeadingFour">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour"
+                    aria-expanded="false" aria-controls="faqFour">
+                    How does the 20% family discount work?
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Any booking for 4 or more travelers automatically qualifies for 20% off the estimated package subtotal, reflected immediately in our trip estimator.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Newsletter Section -->
+    <section id="contact" class="section section-muted">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-7">
+            <div class="panel-card">
+              <h2>Send a trip inquiry</h2>
+              <p class="section-lead mb-4">Share your dates and group size. We will respond with available stays and a confirmed quote.</p>
+              <form action="submit.php" method="post" id="contact-form">
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="name" class="form-label">Full name</label>
+                    <input type="text" name="name" class="form-control" id="name" placeholder="Your name" required />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" name="email" class="form-control" id="email" placeholder="you@example.com" required />
+                  </div>
+                  <div class="col-12">
+                    <label for="message" class="form-label">Trip details</label>
+                    <textarea class="form-control" name="message" id="message" rows="4"
+                      placeholder="Destination, travel dates, number of travelers, and any preferences" required></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary px-4 py-2 mt-3">Send inquiry</button>
+                <div id="contact-feedback" class="d-none"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="newsletter-card">
+              <h3>Seasonal deals &amp; route tips</h3>
+              <p>One short email a month with price drops, permit updates, and best-time-to-visit guides.</p>
+              <form name="newsletter" action="newsletter.php" method="post" class="mt-3">
+                <label for="newsletterEmail" class="visually-hidden">Email address</label>
+                <div class="input-group">
+                  <input type="email" name="email" autocomplete="email" class="form-control" id="newsletterEmail"
+                    required placeholder="you@example.com" />
+                  <button type="submit" class="btn btn-light fw-semibold">Subscribe</button>
+                </div>
+                <div id="newsletter-feedback" class="d-none"></div>
+              </form>
+            </div>
+
+            <div class="contact-details-card">
+              <div class="detail-row">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <div>
+                  <strong>Office</strong>
+                  <span>123 Travel St, Wanderlust City</span>
+                </div>
+              </div>
+              <div class="detail-row">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <div>
+                  <strong>Phone</strong>
+                  <span>+1 (234) 567-890 · +1 (234) 567-891</span>
+                </div>
+              </div>
+              <div class="detail-row">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <div>
+                  <strong>Email</strong>
+                  <span>info@travelexplorer.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-md-5">
+          <div class="brand footer-brand mb-2">
+            <img src="images/airplane-svgrepo-com.svg" alt="" width="24" height="24" />
+            <span>Travel Explorer</span>
+          </div>
+          <p class="footer-text mb-0">Curated hill-station and scenic journeys with transparent pricing and dependable on-trip support.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h4>Explore</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#planner">Trip estimator</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h4>Company</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="admin/login.php">Admin portal</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h4>Follow</h4>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Travel Explorer. All rights reserved.</span>
+      </div>
     </div>
-    <div class="chat-body" id="chat-body">
-      <div class="bot-message">Hi there! How can I help you today?</div>
-    </div>
-    <div class="chat-input">
-      <input type="text" id="user-input" placeholder="Type your message..." onkeydown="handleKey(event)" />
-      <button class="btn btn-outline-primary" onclick="sendMessage()"><img src="images/send-svgrepo-com.svg"
-          class="send-icon" alt="Send"></button>
+  </footer>
+
+  <!-- Itinerary Modal -->
+  <div class="modal fade" id="itineraryModal" tabindex="-1" aria-labelledby="itineraryModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title h4 mb-0" id="itineraryModalTitle">Itinerary</h3>
+            <p class="text-muted small mb-0" id="itineraryModalMeta"></p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="itineraryModalBody"></div>
+        <div class="modal-footer justify-content-between">
+          <span class="fw-semibold" id="itineraryModalPrice"></span>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary btn-sm px-3" id="itineraryInquireBtn">Inquire about this trip</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg fixed-top d-flex" data-nav>
-    <div class="container">
-      <!--LOGO-->
-      <a class="navbar-brand logo" href="#"><img src="images/chooseUs/1.svg" alt=""></a>
-      <button class="navbar-toggler collapsed d-flex d-lg-none flex-column justify-content-around me-5" type="button"
-        data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-        aria-expanded="false" aria-label="Toggle navigation">
-        <span class="toggler-icon top-bar"></span>
-        <span class="toggler-icon middle-bar"></span>
-        <span class="toggler-icon bottom-bar"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-bold fs-4">
-          <li class="nav-item me-4">
-            <a class="nav-link text-white" aria-current="page" href="#hero">Home</a>
-          </li>
-          <li class="nav-item me-4">
-            <a class="nav-link text-white" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <!-- Video Popup Overlay -->
+  <div id="popup-video" class="video-popup" role="dialog" aria-label="Travel Explorer overview video">
+    <a href="#about" class="close-area" aria-label="Close video">&times; Close</a>
+    <iframe
+      src="https://www.youtube.com/embed/V-bx4IhLtuE?autoplay=0&mute=0&controls=1&rel=0&modestbranding=1"
+      title="Travel Explorer overview video"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
 
-  <!-- hero Section -->
-  <section id="hero" class="container-fluid">
-    <div class="card py-0 py-md-4" id="hero-card">
-      <div class="card-body">
-        <h5 class="card-title text-uppercase mb-2 text-white">Explore the world with us</h5>
-        <h6 class="card-subtitle text-center mb-5 text-white">Curated journeys across India &amp; beyond</h6>
-        <p class="card-text fs-md-5 text-white">Discover breathtaking mountains, peaceful valleys, and unforgettable cultural escapes. <br> We handle every detail from stays and transport to local guided tours <br> so you can focus on making memories.</p>
-        <a href="#contact" id="header-btn" class="btn btn-warning contact-us-btn text-capitalize">Book trip</a>
-      </div>
-    </div>
-  </section>
+  <!-- Practical Quick-Help Assistant -->
+  <button id="chat-toggle" type="button" onclick="toggleChat()" aria-label="Open trip assistant" aria-expanded="false">
+    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+  </button>
 
-  <!--Carousel for our destination-->
-
-  <section id="carousel-section" class="container-fluid pt-5 bg-dark">
-    <!--Caption-->
-    <h2 class="text-center text-capitalize text-white">our top <br> <span class="cursive fw-bold ">destination</span>
-    </h2>
-    <p class="text-white pb-4">Handpicked getaways loved by travelers for scenic landscapes,
-      <br> cozy stays, and authentic local experiences.
-    </p>
-    <!--Carousel-->
-    <div id="carousel" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active" data-bs-interval="10000">
-          <img src="images/Manali.jpg" class="d-block w-100" alt="Manali snow-capped mountains">
-          <div class="carousel-caption d-none d-md-block">
-            <h5>Manali, Himachal Pradesh</h5>
-            <p>Snow-capped peaks, pine valleys, and thrilling Himalayan adventures.</p>
-          </div>
-        </div>
-        <div class="carousel-item" data-bs-interval="5000">
-          <img src="images/Twanag.jpg" class="d-block w-100" alt="Tawang monastery and mountain views">
-          <div class="carousel-caption d-none d-md-block">
-            <h5>Tawang, Arunachal Pradesh</h5>
-            <p>Serene monasteries, high-altitude lakes, and dramatic eastern Himalayan vistas.</p>
-          </div>
-        </div>
-        <div class="carousel-item" data-bs-interval="5000">
-          <img src="images/Ooty.jpg" class="d-block w-100" alt="Ooty misty green hills">
-          <div class="carousel-caption d-none d-md-block">
-            <h5>Ooty, Tamil Nadu</h5>
-            <p>Rolling tea plantations, misty mornings, and charming Nilgiri hills.</p>
-          </div>
-        </div>
-      </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
+  <div id="chat-widget" role="dialog" aria-label="Trip assistant">
+    <div class="chat-header">
+      <span>Trip assistant</span>
+      <button type="button" onclick="toggleChat()" class="close-btn" aria-label="Close assistant">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
     </div>
-  </section>
-
-
-  <!--Service Section-->
-
-  <section class="service-section container-fluid" id="service">
-    <h2 class="text-capitalize text-center">Why you choose Us</h2>
-    <p class="text-white fs-5 text-center pb-4">Travel with peace of mind knowing every itinerary is thoughtfully planned,
-      <br> fairly priced, and backed by dedicated support.
-    </p>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-3">
-          <div class="content">
-            <img src="images/chooseUs/1.svg" alt="Best Rooms icon">
-            <h6>Best Rooms</h6>
-            <p>Carefully vetted stays combining comfort, hygiene, and prime locations.</p>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="content">
-            <img src="images/chooseUs/2.svg" alt="Budget Friendly icon">
-            <h6>Budget Friendly</h6>
-            <p>Transparent pricing with flexible packages for solo, couple, and family trips.</p>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="content">
-            <img src="images/chooseUs/3.svg" alt="Better Management icon">
-            <h6>Better Management</h6>
-            <p>Seamless transfers, timely bookings, and hassle-free day-by-day coordination.</p>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="content">
-            <img src="images/chooseUs/4.svg" alt="Best experience icon">
-            <h6>Best experience</h6>
-            <p>Local insights and memorable activities designed around your pace.</p>
-          </div>
-        </div>
+    <div class="chat-body" id="chat-body">
+      <div class="bot-message">Hi! Ask about destinations, pricing, permits, or pick a quick topic below.</div>
+      <div class="quick-chips" id="quick-chips">
+        <button type="button" data-prompt="Best season to visit?">Best season</button>
+        <button type="button" data-prompt="How does the family discount work?">Family discount</button>
+        <button type="button" data-prompt="What is included?">What's included</button>
+        <button type="button" data-prompt="Do I need permits for Tawang?">Tawang permits</button>
       </div>
     </div>
-  </section>
-
-  <!--Offer Section-->
-
-  <section class="offer container-fluid py-5">
-    <div class="container">
-      <h2 class="text-white ">Special offer, 20% discount <br> on a family booking</h2>
-      <a href="#contact" class="btn btn-warning contact-us-btn">Book Now</a>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Ask a question..." onkeydown="handleKey(event)" />
+      <button type="button" class="btn btn-primary btn-sm" onclick="sendMessage()" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+      </button>
     </div>
-  </section>
+  </div>
 
-  <!-- About Section -->
-  <section id="about" class="py-5 ">
-    <div class="container" id="about-container">
-      <div class="static-text text-uppercase">about</div>
-      <div class="row">
-        <div class="col-md-6 d-flex flex-column justify-content-center">
-          <h5 class="about-us-heading">About Us</h5>
-          <h2 class="about-us-subheading">About our firm</h2>
-          <p class="about-us-para">Travel Explorer helps adventurers, families, and corporate teams discover unforgettable destinations without the stress of planning. From scenic hill stations to custom multi-day itineraries, our experienced planners ensure smooth travel, comfortable stays, and round-the-clock assistance.</p>
-          <div class="button-section">
-            <a href="#contact" class="btn btn-warning contact-us-btn me-3">Contact Us </a>
-            <a href="#contact" class="btn btn-outline-warning outline-button me-3">Book A Trip</a>
-          </div>
-          <div class="achievements">
-            <div class="container">
-              <div class="row">
-                <div class="col-md-4">
-                  <h3 class="text-center pt-4">10K+</h3>
-                  <p class="text-center">Happy Customers</p>
-                </div>
-                <div class="col-md-4">
-                  <h3 class="text-center pt-4">5K+</h3>
-                  <p class="text-center">Successful Trips</p>
-                </div>
-                <div class="col-md-4">
-                  <h3 class="text-center pt-4">1K+</h3>
-                  <p class="text-center">Corporate Clients</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 d-flex justify-content-center align-items-center">
-          <div class="about-us-image mt-5">
-            <img src="images/office.jpg" alt="About Us Image" class="img-fluid" width="100%">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- testimonial Section -->
-  <section id="testimonial" class="p-5">
-    <div class="container py-5">
-      <h2 class="my-4 pb-5" id="testi-title"><span class="cursive">Clients</span> <br> Testimonials</h2>
-
-      <div class="row">
-        <div class="col-md-6 card mb-4">
-          <div class="img-container">
-            <img src="images/testi/1.jpeg" class="img-fluid" alt="Alok Pandey">
-            <div class="title-container">
-              <h4>Alok Pandey</h4>
-              <div class="stars">
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-              </div>
-            </div>
-          </div>
-          <p class="fs-5 pt-3 pb-3">Our Manali trip was planned to perfection. Great hotels, smooth transfers, and zero stress from start to finish.</p>
-        </div>
-        <div class="col-md-6 card mb-4">
-          <div class="img-container">
-            <img src="images/testi/2.jpeg" alt="Neha Sharma">
-            <div class="title-container">
-              <h4>neha sharma</h4>
-              <div class="stars">
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9734;</span>
-              </div>
-            </div>
-          </div>
-          <p class="fs-5 pt-3 pb-3">Loved the Ooty family package! The tea estate stay and sightseeing schedule worked wonderfully for everyone.</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-6 card mb-4">
-          <div class="img-container">
-            <img src="images/testi/3.jpeg" alt="Dharamveer Kumar">
-            <div class="title-container">
-              <h4>dharamveer kumar</h4>
-              <div class="stars">
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9734;</span>
-              </div>
-            </div>
-          </div>
-          <p class="fs-5 pt-3 pb-3">Tawang was breathtaking and the team took care of every permit and stay seamlessly. Highly recommended!</p>
-        </div>
-        <div class="col-md-6 card mb-4">
-          <div class="img-container">
-            <img src="images/testi/4.jpeg" alt="Riya Verma">
-            <div class="title-container">
-              <h4>Riya Verma</h4>
-              <div class="stars">
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-                <span class="star">&#9733;</span>
-              </div>
-            </div>
-          </div>
-          <p class="fs-5 pt-3 pb-3">Responsive support, fair pricing, and genuinely memorable experiences. Already planning our next trip with them.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FAQs -->
-
-  <section class="faq ">
-    <div class="container mb-5">
-      <div class="row">
-        <div class="col-md-6">
-          <h2 class="ps-4 mb-4 text-white" id="faq-title">Frequently Asked <br><span class="cursive">Questions</span>
-          </h2>
-          <p class="text-white  pe-5 ps-4 fs-5">Here are some common questions we receive from our clients. If you have
-            any other
-            questions, feel free to contact us.</p>
-        </div>
-        <div class="col-md-6">
-          <div class="accordion" id="faqAccordion">
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="headingOne">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
-                  aria-expanded="true" aria-controls="collapseOne">
-                  ~ What services do you offer?
-                </button>
-              </h2>
-              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
-                data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  We offer personalized travel packages, visa assistance, 24/7 support, and experienced tour guides.
-                </div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="headingTwo">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                  data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                  ~ How can I book a trip?
-                </button>
-              </h2>
-              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
-                data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  You can book a trip by contacting us through our website or visiting our office.
-                </div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h2 class="accordion-header" id="headingThree">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                  data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                  ~ Do you provide travel insurance?
-                </button>
-              </h2>
-              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
-                data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Yes, we offer travel insurance options to ensure your trip is safe and secure.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <h2 class="text-center pt-5">Contact Us</h2>
-    <div class="container pb-5">
-      <div class="row">
-        <div class="col-md-6">
-          <form action="submit.php" method="post">
-            <div class="mb-3">
-              <label for="name" class="form-label">Name</label>
-              <input type="text" name="name" class="form-control" id="name" required />
-            </div>
-            <div class="mb-3">
-              <label for="email" class="form-label">Email address</label>
-              <input type="email" name="email" class="form-control" id="email" required />
-            </div>
-            <div class="mb-3">
-              <label for="message" class="form-label">Your Message</label>
-              <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-warning contact-us-btn px-5 fs-4">Submit</button>
-            <div id="contact-feedback" class="d-none"></div>
-          </form>
-        </div>
-        <div class="col-md-6">
-          <div class="container-fluid py-4">
-            <div class="card newsletter">
-              <div class="card-body my-3">
-                <h5 class="card-title text-start fw-bold text-white">Our Newsletter</h5>
-                <p class="card-text text-start fs-5 text-white">Subscribe to get the latest travel deals and tips.</p>
-                <form name="newsletter" action="newsletter.php" method="post">
-                  <div class="mb-3 d-flex justify-content-center ">
-                    <label for="newsletterEmail" class="visually-hidden">Email</label>
-                    <input type="email" name="email" autocomplete="email" class="form-control" id="newsletterEmail"
-                      required placeholder="Email" />
-                  </div>
-                  <button type="submit" class="btn btn-warning">Subscribe</button>
-                  <div id="newsletter-feedback" class="d-none"></div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row text-center mx-3 mt-5" id="contact-info">
-        <div class="col-md-4 text-center">
-          <div class="c-content card">
-            <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
-            <h6>Address</h6>
-            <p>123 Travel St, Wanderlust City</p>
-          </div>
-        </div>
-        <div class="col-md-4 text-center">
-          <div class="c-content card">
-            <span class="icon"><i class="fa-solid fa-phone"></i></span>
-            <h6>Phone</h6>
-            <p>+1 (234) 567-890</p>
-            <p>+1 (234) 567-891</p>
-          </div>
-        </div>
-        <div class="col-md-4 text-center">
-          <div class="c-content card">
-            <span class="icon"><i class="fa-solid fa-envelope"></i></span>
-            <h6>Email</h6>
-            <p>info@travelexplorer.com</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!--intro-->
-
-  <!-- YouTube Video Section -->
-<section class="video-section" id="video-section">
-  <!-- Centered Play Button -->
-   <h4 class="video-title">Know Us</h4>
-  <a href="#popup-video" class="play-button">&#9658;</a>
-</section>
-
-<!-- Video Popup Overlay (outside section) -->
-<div id="popup-video" class="video-popup">
-  <a href="#video-section" class="close-area">Close</a>
-  <iframe 
-    src="https://www.youtube.com/embed/V-bx4IhLtuE?autoplay=0&mute=0&controls=0&rel=0&modestbranding=1&fs=0"
-    allow="autoplay; encrypted-media" 
-    allowfullscreen>
-  </iframe>
-</div>
-
-  <!-- Map Section -->
-  <!-- <section id="map" class="container-fluid mt-5">
-    <h2 class="text-center pt-5">Find Us Here</h2>
-    <div class="row">
-      <div class="col-md-12">
-        <div class="map-container">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.123456789012!2d-122.419415684681!3d37.774929779759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c8f8f8f8f%3A01234567890abcdef!2sSan%20Francisco%2C%20CA%    %2C%20USA!5e0!3m2!1sen!2sin!4v1631234567890!5m2!1sen!2sin"
-            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>   -->
-
-  <!-- Footer -->
-
-
-  <section class="footer container-fluid">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-4">
-          <h5>About Us</h5>
-          <p>Curated travel experiences across scenic destinations with seamless planning and 24/7 support.</p>
-        </div>
-        <div class="col-md-4">
-          <h5>Quick Links</h5>
-          <ul class="list-unstyled">
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="admin/login.php">Admin</a></li>
-          </ul>
-        </div>
-        <div class="col-md-4">
-          <h5>Follow Us</h5>
-          <ul class="list-unstyled d-flex justify-content-start">
-            <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
-            <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
-            <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-            <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="text-center mt-3 fs-4">
-        &copy; 2026 Travel Explorer. All rights reserved.
-      </div>
-    </div>
-  </section>
-
-
-
-
-
-  <script src="app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
 </body>
 
 </html>
