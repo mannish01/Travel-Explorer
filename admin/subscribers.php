@@ -1,50 +1,72 @@
 <?php
+declare(strict_types=1);
+
 session_start();
-if (!isset($_SESSION['admin_logged_in'])) {
-    header("Location: login.php");
+if (empty($_SESSION['admin_logged_in'])) {
+    header('Location: login.php');
     exit;
 }
 
-$conn = new mysqli("localhost", "root", "Manish@123", "mycontactdb");
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
+$csrfToken = $_SESSION['csrf_token'];
 
-$result = $conn->query("SELECT * FROM newsletter_emails ORDER BY id DESC");
+require_once __DIR__ . '/../db.php';
+$conn = get_db_connection();
+
+$result = $conn->query('SELECT id, email, subscribed_at, status FROM newsletter_emails ORDER BY id DESC');
 ?>
 
-<?php include('includes/header.php'); ?>
+<?php include __DIR__ . '/includes/header.php'; ?>
 
 <h2 class="mb-4">Newsletter Subscribers</h2>
 
-<table class="table table-bordered table-hover">
-  <thead class="table-dark">
-    <tr>
-      <th>ID</th>
-      <th>Email</th>
-      <th>Subscribed At</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <?php while ($row = $result->fetch_assoc()): ?>
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
       <tr>
-        <td><?= $row['id'] ?></td>
-        <td><?= htmlspecialchars($row['email']) ?></td>
-        <td><?= $row['subscribed_at'] ?></td>
-        <td><?= ucfirst($row['status']) ?></td>
-        <td>
-          <?php if ($row['status'] === 'active'): ?>
-            <a href="block_subscriber.php?id=<?= $row['id'] ?>" class="btn btn-warning btn-sm">Block</a>
-          <?php else: ?>
-            <span class="text-muted">Blocked</span>
-          <?php endif; ?>
-          <a href="delete_subscriber.php?id=<?= $row['id'] ?>" class="btn btn-outline-danger ms-2" onclick="return confirm('Delete this subscriber?')">Delete</a>
-        </td>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Subscribed At</th>
+        <th>Status</th>
+        <th>Actions</th>
       </tr>
-    <?php endwhile; ?>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <?php if ($result && $result->num_rows > 0): ?>
+        <?php while ($row = $result->fetch_assoc()): ?>
+          <tr>
+            <td><?= (int) $row['id'] ?></td>
+            <td><?= htmlspecialchars((string) $row['email'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars((string) $row['subscribed_at'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars(ucfirst((string) $row['status']), ENT_QUOTES, 'UTF-8') ?></td>
+            <td class="d-flex gap-2 align-items-center">
+              <?php if ($row['status'] === 'active'): ?>
+                <form method="post" action="block_subscriber.php" class="d-inline">
+                  <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
+                  <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                  <button type="submit" class="btn btn-warning btn-sm">Block</button>
+                </form>
+              <?php else: ?>
+                <span class="text-muted small">Blocked</span>
+              <?php endif; ?>
+              <form method="post" action="delete_subscriber.php" class="d-inline" onsubmit="return confirm('Delete this subscriber?')">
+                <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <?php endwhile; ?>
+      <?php else: ?>
+        <tr><td colspan="5" class="text-center text-muted py-4">No subscribers yet.</td></tr>
+      <?php endif; ?>
+    </tbody>
+  </table>
+</div>
 
-<?php include('includes/footer.php'); ?>
+<?php
+$conn->close();
+include __DIR__ . '/includes/footer.php';
+?>

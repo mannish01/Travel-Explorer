@@ -1,43 +1,56 @@
 <?php
+declare(strict_types=1);
 
-echo "<pre>";
-print_r($_POST);
-echo "</pre>";
+require_once __DIR__ . '/db.php';
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+header('Content-Type: application/json; charset=utf-8');
 
-// Database credentials
-$host = "localhost";
-$username = "root"; // or 'manish' if you set that
-$password = "Manish@123";     // leave empty if there's no password
-$database = "mycontactdb";
-
-// Create connection
-$conn = new mysqli($host, $username, $password, $database);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'message' => 'Method not allowed.']);
+    exit;
 }
 
-// Get form data
-$name = $_POST['name'] ?? '';
-$email = $_POST['email'] ?? '';
-$message = $_POST['message'] ?? '';
+$name = trim((string) ($_POST['name'] ?? ''));
+$email = trim((string) ($_POST['email'] ?? ''));
+$message = trim((string) ($_POST['message'] ?? ''));
 
-// Prepare SQL query
-$sql = "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("sss", $name, $email, $message);
+if ($name === '' || $email === '' || $message === '') {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'message' => 'All fields are required.']);
+    exit;
+}
 
-// Execute
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'message' => 'Please enter a valid email address.']);
+    exit;
+}
+
+if (mb_strlen($name) > 255 || mb_strlen($email) > 255 || mb_strlen($message) > 5000) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'message' => 'Input exceeds allowed length.']);
+    exit;
+}
+
+$conn = get_db_connection();
+$stmt = $conn->prepare('INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)');
+if (!$stmt) {
+    error_log('Prepare failed: ' . $conn->error);
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'message' => 'Unable to save your message right now.']);
+    exit;
+}
+
+$stmt->bind_param('sss', $name, $email, $message);
+
 if ($stmt->execute()) {
-    echo "Message sent successfully!";
+    echo json_encode(['ok' => true, 'message' => 'Message sent successfully! We will get back to you soon.']);
 } else {
-    echo "Error: " . $stmt->error;
+    error_log('Execute failed: ' . $stmt->error);
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'message' => 'Unable to save your message right now.']);
 }
 
 $stmt->close();
 $conn->close();
-?>
