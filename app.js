@@ -56,18 +56,127 @@ function formatINR(amount) {
   return '₹' + Math.round(amount).toLocaleString('en-IN');
 }
 
-// Sticky navbar transition
+// Sticky navbar transition & scroll progress hairline
 function updateHeaderState() {
   const header = document.getElementById('site-header');
-  if (!header) return;
-  if (window.scrollY > 40) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
+  if (header) {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  const progress = document.getElementById('scroll-progress');
+  if (progress) {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+    progress.style.width = `${pct}%`;
   }
 }
 document.addEventListener('scroll', updateHeaderState, { passive: true });
 updateHeaderState();
+
+// Hero Featured Route Spotlight switcher
+const SPOTLIGHT_DATA = {
+  tawang: {
+    name: 'Tawang',
+    price: 'From ₹21,900',
+    duration: '6 days, 5 nights',
+    img: 'images/Twanag.jpg',
+    alt: 'Tawang monastery surrounded by mountain peaks',
+    desc: 'Sela Pass, historic monasteries, and ILP permits handled for you.',
+  },
+  manali: {
+    name: 'Manali',
+    price: 'From ₹14,500',
+    duration: '5 days, 4 nights',
+    img: 'images/Manali.jpg',
+    alt: 'Snow-capped peaks and valley in Manali',
+    desc: 'Solang Valley adventures, Atal Tunnel drives, and riverside stays.',
+  },
+  ooty: {
+    name: 'Ooty',
+    price: 'From ₹11,800',
+    duration: '4 days, 3 nights',
+    img: 'images/Ooty.jpg',
+    alt: 'Misty green tea estates in Ooty',
+    desc: 'Nilgiri toy train rides, tea estates, and peaceful hill cottages.',
+  },
+};
+
+let currentSpotlightKey = 'tawang';
+const spotlightKeys = ['tawang', 'manali', 'ooty'];
+let spotlightTimer = null;
+
+function setSpotlight(key) {
+  const item = SPOTLIGHT_DATA[key];
+  if (!item) return;
+  currentSpotlightKey = key;
+
+  const img = document.getElementById('spotlight-img');
+  if (img) {
+    img.style.opacity = '0.35';
+    setTimeout(() => {
+      img.src = item.img;
+      img.alt = item.alt;
+      img.style.opacity = '1';
+    }, 150);
+  }
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  set('spotlight-name', item.name);
+  set('spotlight-price', item.price);
+  set('spotlight-duration', item.duration);
+  set('spotlight-desc', item.desc);
+
+  document.querySelectorAll('.spotlight-dot').forEach((dot) => {
+    const active = dot.dataset.spotlight === key;
+    dot.classList.toggle('active', active);
+    dot.setAttribute('aria-selected', String(active));
+  });
+}
+
+document.querySelectorAll('.spotlight-dot').forEach((dot) => {
+  dot.addEventListener('click', () => {
+    setSpotlight(dot.dataset.spotlight);
+    if (spotlightTimer) clearInterval(spotlightTimer);
+  });
+});
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  spotlightTimer = setInterval(() => {
+    const idx = (spotlightKeys.indexOf(currentSpotlightKey) + 1) % spotlightKeys.length;
+    setSpotlight(spotlightKeys[idx]);
+  }, 6000);
+}
+
+const spotlightOpenBtn = document.getElementById('spotlight-open');
+if (spotlightOpenBtn) {
+  spotlightOpenBtn.addEventListener('click', () => {
+    const trigger = document.querySelector(`[data-itinerary="${currentSpotlightKey}"]`);
+    if (trigger) trigger.click();
+  });
+}
+
+// Subtle scroll-reveal via IntersectionObserver
+const revealTargets = document.querySelectorAll(
+  '.section-head, .dest-col, .estimator-controls, .estimate-summary, .feature-item, .review-card, .about-photo, .panel-card, .newsletter-card, .contact-details-card'
+);
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+  revealTargets.forEach((el) => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+}
 
 // Pre-fill inquiry form and scroll smoothly
 function prefillInquiry(text) {
@@ -187,7 +296,12 @@ function calculateEstimate() {
   document.getElementById('sum-per-person').textContent = formatINR(perPerson);
   document.getElementById('sum-subtotal').textContent = formatINR(subtotal);
   document.getElementById('sum-discount').textContent = qualifiesDiscount ? `−${formatINR(discount)}` : '₹0';
-  document.getElementById('sum-total').textContent = formatINR(total);
+  const totalEl = document.getElementById('sum-total');
+  totalEl.textContent = formatINR(total);
+  totalEl.classList.remove('price-pulse');
+  void totalEl.offsetWidth;
+  totalEl.classList.add('price-pulse');
+  setTimeout(() => totalEl.classList.remove('price-pulse'), 240);
 
   const badge = document.getElementById('est-discount-badge');
   const discountRow = document.getElementById('sum-discount-row');

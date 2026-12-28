@@ -14,17 +14,22 @@
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="shortcut icon" href="images/airplane-svgrepo-com.svg" type="image/x-icon" />
+  <link rel="shortcut icon" href="images/logo.svg" type="image/svg+xml" />
 </head>
 
 <body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <header class="site-header" id="site-header">
     <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
       <div class="container">
-        <a class="navbar-brand brand" href="#hero">
-          <img src="images/airplane-svgrepo-com.svg" alt="" width="28" height="28" />
-          <span>Travel Explorer</span>
+        <a class="navbar-brand brand" href="#hero" aria-label="Travel Explorer home">
+          <img src="images/logo.svg" alt="" width="34" height="34" class="brand-mark" />
+          <span class="brand-wordmark">
+            <span class="brand-name">Travel Explorer</span>
+          </span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
           aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,15 +54,47 @@
   <main>
     <!-- Hero Section -->
     <section id="hero" class="hero">
-      <div class="hero-overlay"></div>
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container position-relative hero-inner">
-        <div class="hero-copy">
-          <h1 class="hero-title">Scenic escapes across India, planned end to end</h1>
-          <p class="hero-subtitle">Clear itineraries, vetted mountain stays, and transparent per-person pricing for Manali, Tawang, and Ooty.</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title hero-enter hero-enter-1">Scenic escapes across India, planned end to end</h1>
+            <p class="hero-subtitle hero-enter hero-enter-2">Clear itineraries, vetted mountain stays, and transparent per-person pricing for Manali, Tawang, and Ooty.</p>
+            <div class="hero-cta-row hero-enter hero-enter-3">
+              <a href="#destinations" class="btn btn-light px-4 py-2 hero-btn-main">Explore routes</a>
+              <a href="#popup-video" class="hero-video-link">
+                <span class="play-ring"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+                <span>Watch overview</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-spotlight hero-enter hero-enter-3" aria-label="Featured route preview">
+            <div class="spotlight-media">
+              <img id="spotlight-img" src="images/Twanag.jpg" alt="Tawang monastery surrounded by mountain peaks" />
+              <div class="spotlight-badge" id="spotlight-duration">6 days, 5 nights</div>
+            </div>
+            <div class="spotlight-body">
+              <div class="d-flex justify-content-between align-items-baseline gap-2">
+                <strong id="spotlight-name">Tawang</strong>
+                <span class="spotlight-price" id="spotlight-price">From ₹21,900</span>
+              </div>
+              <p id="spotlight-desc" class="mb-3">Sela Pass, historic monasteries, and ILP permits handled for you.</p>
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <div class="spotlight-dots" role="tablist" aria-label="Switch featured route">
+                  <button type="button" class="spotlight-dot active" data-spotlight="tawang" aria-label="Preview Tawang" aria-selected="true"></button>
+                  <button type="button" class="spotlight-dot" data-spotlight="manali" aria-label="Preview Manali" aria-selected="false"></button>
+                  <button type="button" class="spotlight-dot" data-spotlight="ooty" aria-label="Preview Ooty" aria-selected="false"></button>
+                </div>
+                <button type="button" class="spotlight-link" id="spotlight-open">View itinerary</button>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <!-- Practical Quick Trip Finder -->
-        <form id="trip-finder" class="finder-bar" aria-label="Quick trip finder">
+        <form id="trip-finder" class="finder-bar hero-enter hero-enter-4" aria-label="Quick trip finder">
           <div class="finder-field">
             <label for="finder-dest">Destination</label>
             <select id="finder-dest" class="form-select">
@@ -66,6 +103,7 @@
               <option value="ooty">Ooty, Tamil Nadu</option>
             </select>
           </div>
+          <div class="finder-divider" aria-hidden="true"></div>
           <div class="finder-field">
             <label for="finder-travelers">Travelers</label>
             <select id="finder-travelers" class="form-select">
@@ -76,6 +114,7 @@
               <option value="8">8+ travelers (20% off)</option>
             </select>
           </div>
+          <div class="finder-divider" aria-hidden="true"></div>
           <div class="finder-field">
             <label for="finder-month">Preferred month</label>
             <select id="finder-month" class="form-select">
@@ -579,7 +618,7 @@
       <div class="row g-4 align-items-start">
         <div class="col-md-5">
           <div class="brand footer-brand mb-2">
-            <img src="images/airplane-svgrepo-com.svg" alt="" width="24" height="24" />
+            <img src="images/logo.svg" alt="" width="30" height="30" class="brand-mark" />
             <span>Travel Explorer</span>
           </div>
           <p class="footer-text mb-0">Curated hill-station and scenic journeys with transparent pricing and dependable on-trip support.</p>
